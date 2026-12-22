@@ -1,5 +1,5 @@
 // Legal details shown next to the form consent and in the footer. An empty value
-// shows a visible gap on the page instead of a dead link.
+// is simply not shown: fill these in as soon as they exist.
 export const LEGAL = {
   /** Address of the privacy notice, e.g. "/privacy". */
   privacyUrl: "",

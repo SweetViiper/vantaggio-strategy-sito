@@ -3,7 +3,6 @@ import type { FormEvent } from "react";
 
 import { LEGAL } from "../legal";
 import "../styles/site.css";
-import { Todo } from "./todo";
 
 const LOGO = "/assets/brand/vantaggio-strategy-logo-negativo.svg";
 const MARK = "/assets/brand/vantaggio-simbolo.svg";
@@ -171,9 +170,7 @@ export function Contact() {
                 Acconsento al trattamento dei miei dati per essere ricontattato.{" "}
                 {LEGAL.privacyUrl ? (
                   <a href={LEGAL.privacyUrl}>Leggi l'informativa privacy</a>
-                ) : (
-                  <Todo>link all'informativa privacy</Todo>
-                )}
+                ) : null}
               </span>
             </label>
             {status === "error" ? (
@@ -200,11 +197,13 @@ export function SiteFooter() {
         <p>Un vantaggio alla volta.</p>
         <p>Acquisizione clienti e vendite · Roma</p>
       </div>
-      <div className="vg-wrap vg-footer__legal">
-        {LEGAL.privacyUrl ? <a href={LEGAL.privacyUrl}>Privacy</a> : <Todo>pagina privacy</Todo>}
-        {LEGAL.cookieUrl ? <a href={LEGAL.cookieUrl}>Cookie</a> : <Todo>pagina cookie</Todo>}
-        {LEGAL.vat ? <span>P. IVA {LEGAL.vat}</span> : <Todo>partita IVA</Todo>}
-      </div>
+      {LEGAL.privacyUrl || LEGAL.cookieUrl || LEGAL.vat ? (
+        <div className="vg-wrap vg-footer__legal">
+          {LEGAL.privacyUrl ? <a href={LEGAL.privacyUrl}>Privacy</a> : null}
+          {LEGAL.cookieUrl ? <a href={LEGAL.cookieUrl}>Cookie</a> : null}
+          {LEGAL.vat ? <span>P. IVA {LEGAL.vat}</span> : null}
+        </div>
+      ) : null}
     </footer>
   );
 }

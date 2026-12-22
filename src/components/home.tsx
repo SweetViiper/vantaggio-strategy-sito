@@ -1,7 +1,6 @@
 // Homepage sections between the opening film and the contact form.
 import "../styles/home.css";
 import { BOOK_LABEL } from "./site";
-import { Todo } from "./todo";
 
 const MARK = "/assets/brand/vantaggio-simbolo.svg";
 
@@ -44,19 +43,10 @@ export function Results() {
           </dl>
           <div className="vg-main-case__story">
             <section>
-              <h4>Situazione iniziale</h4>
-              <p>
-                <Todo>com'era B&amp;B Manager prima di lavorare con noi, da dove arrivavano i clienti e cosa non funzionava</Todo>
-              </p>
-            </section>
-            <section>
               <h4>Cosa abbiamo fatto</h4>
               <p>
                 Campagne Meta per raccogliere contatti, divise tra persone già interessate e persone
                 ancora da convincere.
-              </p>
-              <p>
-                <Todo>periodo, contenuti usati, chi ha richiamato i contatti e come sono stati seguiti</Todo>
               </p>
             </section>
             <section>
@@ -82,9 +72,6 @@ export function Results() {
             <p>
               Con 140 € di pubblicità, 63 persone hanno lasciato i loro dati. Ogni richiesta è costata
               2,22 €.
-            </p>
-            <p>
-              <Todo>quanti si sono iscritti</Todo>
             </p>
           </div>
         </article>
@@ -247,7 +234,7 @@ const FAQ = [
     a: (
       <>
         La consulenza è gratuita e non ci sono costi di avvio. Poi c'è un costo mensile, che dipende dal
-        lavoro che serve. <Todo>cifra di partenza o fascia di prezzo, se vuoi mostrarla</Todo>
+        lavoro che serve. Te lo diciamo nella consulenza.
       </>
     ),
   },
@@ -255,8 +242,8 @@ const FAQ = [
     q: "In quanto tempo si parte e quando si vedono i primi risultati?",
     a: (
       <>
-        <Todo>giorni tra la firma e la prima campagna, e tempo realistico per i primi contatti</Todo> Non
-        ti promettiamo una data per i risultati: dipendono da mercato, offerta e budget.
+        Prima prepariamo la strategia e i contenuti, poi partono le campagne. Non ti promettiamo una data
+        per i risultati: dipendono da mercato, offerta e budget.
       </>
     ),
   },
@@ -264,14 +251,10 @@ const FAQ = [
     q: "Quanto devo investire in pubblicità?",
     a: (
       <>
-        Il budget pubblicitario è a parte rispetto al nostro costo mensile.{" "}
-        <Todo>budget mensile minimo consigliato</Todo>
+        Il budget pubblicitario è a parte rispetto al nostro costo mensile. Nella
+        consulenza vediamo insieme quale cifra ha senso per te.
       </>
     ),
-  },
-  {
-    q: "Quanto dura il contratto?",
-    a: <Todo>durata minima, rinnovo e come si disdice</Todo>,
   },
   {
     q: "Cosa serve da parte mia?",

@@ -594,17 +594,6 @@ textarea {
   font-size: 0.85rem;
 }
 
-/* A gap to fill before going live: meant to be impossible to miss. */
-.vg-todo {
-  padding: 0.1rem 0.4rem;
-  border: 2px dashed var(--vg-arancio);
-  background: #fff1a8;
-  color: var(--vg-nero);
-  font-weight: 500;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

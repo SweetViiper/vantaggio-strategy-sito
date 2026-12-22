@@ -43,7 +43,7 @@
 }
 .vg-main-case__story {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   margin-top: 2.25rem;
   border-top: 1px solid var(--vg-linea);
 }
@@ -86,9 +86,6 @@
 .vg-second-case div p {
   margin: 0;
   color: var(--vg-grigio-scuro);
-}
-.vg-second-case div p + p {
-  margin-top: 0.6rem;
 }
 .vg-results__note {
   max-width: 78ch;
