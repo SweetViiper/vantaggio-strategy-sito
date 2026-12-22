@@ -421,6 +421,12 @@
   color: #c9c9c9;
   font-size: 0.95rem;
 }
+.vg-calc__warn {
+  margin: 0;
+  padding-top: 1rem;
+  border-top: 1px solid rgb(255 255 255 / 0.18);
+  font-weight: 500;
+}
 .vg-leaks__title {
   max-width: 28ch;
   margin: clamp(3rem, 6vw, 4.5rem) 0 0;

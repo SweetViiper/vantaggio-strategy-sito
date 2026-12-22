@@ -13,6 +13,12 @@ export interface JourneyChapter {
   body: string;
   kicker?: string;
   tags?: string[];
+  /** Short labelled lines under the body. */
+  points?: { label: string; text: string }[];
+  /** The chapter's button. */
+  action?: { label: string; href: string };
+  /** A real result shown beside the copy. */
+  proof?: { title: string; figures: { value: string; label: string }[] };
   align?: "left" | "right";
   /** Scroll distance of the chapter, in viewport heights. */
   length: number;
@@ -426,6 +432,7 @@ export function Journey({ chapters }: { chapters: JourneyChapter[] }) {
             <article
               className="vj__chapter"
               data-align={chapter.align ?? "left"}
+              data-proof={chapter.proof ? "" : undefined}
               data-journey-band=""
               id={chapter.id}
               key={chapter.id}
@@ -436,6 +443,34 @@ export function Journey({ chapters }: { chapters: JourneyChapter[] }) {
                   {chapter.kicker ? <p className="vj__kicker">{chapter.kicker}</p> : null}
                   <Heading className="vj__title">{chapter.title}</Heading>
                   <p className="vj__body">{chapter.body}</p>
+                  {chapter.points ? (
+                    <dl className="vj__points">
+                      {chapter.points.map((point) => (
+                        <div key={point.label}>
+                          <dt>{point.label}</dt>
+                          <dd>{point.text}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  ) : null}
+                  {chapter.action ? (
+                    <a className="vj__action" href={chapter.action.href}>
+                      {chapter.action.label}
+                    </a>
+                  ) : null}
+                  {chapter.proof ? (
+                    <aside className="vj__proof" aria-label={chapter.proof.title}>
+                      <p>{chapter.proof.title}</p>
+                      <dl>
+                        {chapter.proof.figures.map((figure) => (
+                          <div key={figure.label}>
+                            <dt>{figure.label}</dt>
+                            <dd>{figure.value}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                    </aside>
+                  ) : null}
                   {chapter.tags ? (
                     <ul className="vj__tags">
                       {chapter.tags.map((tag) => (

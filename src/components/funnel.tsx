@@ -13,15 +13,26 @@ export function FunnelHero({ embedded = false }: { embedded?: boolean }) {
       id={embedded ? "funnel" : "inizio"}
     >
       <div className="vg-wrap">
-        <p className="vg-label">Il funnel</p>
-        <Heading className="vg-h1">
-          Il marketing è una scatola: metti soldi, escono <em>moltiplicati</em>.
-        </Heading>
+        <p className="vg-label">{embedded ? "La scatola, il nostro metodo" : "Il funnel"}</p>
+        {embedded ? (
+          <Heading className="vg-h1">
+            Il marketing è una scatola: entra budget, escono <em>clienti</em>.
+          </Heading>
+        ) : (
+          <Heading className="vg-h1">
+            Il marketing è una scatola: metti soldi, escono <em>moltiplicati</em>.
+          </Heading>
+        )}
         <p className="vg-fhero__lead">
-          Se è fatto bene. Qui ti spieghiamo esattamente cosa c'è dentro la scatola che costruiamo
-          per i nostri clienti, un pezzo alla volta.
+          {embedded
+            ? "Se è fatto bene. Se manca un pezzo, i soldi si perdono per strada. Noi li montiamo tutti, nell'ordine giusto."
+            : "Se è fatto bene. Qui ti spieghiamo esattamente cosa c'è dentro la scatola che costruiamo per i nostri clienti, un pezzo alla volta."}
         </p>
-        <div className="vg-box" role="img" aria-label="Schema: entra il budget, passa dal funnel, esce moltiplicato in vendite">
+        <div className="vg-box" role="img" aria-label={
+            embedded
+              ? "Schema: entra il budget, passa dalla scatola, escono clienti e fatturato"
+              : "Schema: entra il budget, passa dal funnel, esce moltiplicato in vendite"
+          }>
           <div className="vg-box__in">
             <span>Entra</span>
             <strong>€</strong>
@@ -36,8 +47,8 @@ export function FunnelHero({ embedded = false }: { embedded?: boolean }) {
           <span className="vg-box__arrow" aria-hidden="true" />
           <div className="vg-box__out">
             <span>Esce</span>
-            <strong>€ × n</strong>
-            <small>Clienti e fatturato</small>
+            <strong>{embedded ? "Clienti" : "€ × n"}</strong>
+            <small>{embedded ? "E fatturato da misurare" : "Clienti e fatturato"}</small>
           </div>
         </div>
       </div>
@@ -45,40 +56,46 @@ export function FunnelHero({ embedded = false }: { embedded?: boolean }) {
   );
 }
 
+// `text` is for the funnel page, `short` for the homepage.
 const STAGES = [
   {
     stage: "Attenzione",
     tool: "Video organici",
     text: "Video brevi pensati per il tuo cliente ideale: parlano dei suoi problemi, mostrano come lavori e costruiscono fiducia. Chi ti guarda inizia a conoscerti prima ancora di cercarti.",
+    short: "Video brevi che parlano dei problemi del tuo cliente ideale. Inizia a conoscerti prima di cercarti.",
     tags: ["Reel", "TikTok", "Shorts"],
   },
   {
     stage: "Spinta",
     tool: "Advertising",
     text: "I video che funzionano meglio li spingiamo con campagne a pagamento davanti alle persone giuste. E a chi ti ha già guardato rimostriamo la tua offerta.",
+    short: "Mettiamo i video migliori davanti alle persone giuste, e torniamo da chi ti ha già guardato.",
     tags: ["Meta Ads", "Google Ads", "Retargeting"],
   },
   {
     stage: "Contatto",
     tool: "Pagina e offerta",
     text: "Chi è interessato arriva su una pagina con una sola cosa da fare: lasciare i suoi dati o prenotare una chiamata. Niente distrazioni, niente menu infiniti.",
+    short: "Chi è interessato arriva su una pagina con una sola cosa da fare: lasciare i suoi dati.",
     tags: ["Landing page", "Modulo", "Prenotazione"],
   },
   {
     stage: "Trattativa",
     tool: "CRM e automazioni",
     text: "Ogni contatto entra nel CRM, riceve subito una risposta e viene seguito con messaggi e promemoria finché non decide. Nessuna richiesta resta senza risposta.",
+    short: "Ogni contatto entra nel CRM e viene seguito con messaggi e promemoria.",
     tags: ["CRM", "Risposte automatiche", "Follow-up"],
   },
   {
     stage: "Vendita",
     tool: "Clienti e numeri",
     text: "Il contatto diventa cliente. Misuriamo quanto è costato acquisirlo e quanto ha portato, e rimettiamo nella scatola solo quello che funziona.",
+    short: "Misuriamo quanto costa un cliente e quanto porta. Teniamo solo quello che funziona.",
     tags: ["Costo per cliente", "Fatturato", "Ritorno"],
   },
 ];
 
-export function FunnelStages() {
+export function FunnelStages({ home = false }: { home?: boolean }) {
   return (
     <section className="vg-section vg-fstages" id="passaggi">
       <div className="vg-wrap">
@@ -95,7 +112,7 @@ export function FunnelStages() {
                 <span className="vg-funnel__tool">{item.tool}</span>
               </div>
               <div className="vg-funnel__body">
-                <p>{item.text}</p>
+                <p>{home ? item.short : item.text}</p>
                 <ul>
                   {item.tags.map((tag) => (
                     <li key={tag}>{tag}</li>
@@ -110,7 +127,7 @@ export function FunnelStages() {
   );
 }
 
-export function FunnelEngines() {
+export function FunnelEngines({ home = false }: { home?: boolean }) {
   return (
     <section className="vg-section vg-fengines" id="organico-adv">
       <div className="vg-wrap">
@@ -133,7 +150,9 @@ export function FunnelEngines() {
             <p className="vg-engines__role">Porta volume</p>
             <ul>
               <li>Mette i video migliori davanti a chi può comprare.</li>
-              <li>Rende i contatti prevedibili: sai quanto entra e quanto esce.</li>
+              <li>
+                {home ? "Ti fa sapere quanto spendi e quanti contatti arrivano." : "Rende i contatti prevedibili: sai quanto entra e quanto esce."}
+              </li>
               <li>Recupera chi ha guardato ma non ha ancora chiesto.</li>
             </ul>
           </article>
@@ -147,6 +166,22 @@ export function FunnelEngines() {
             </p>
           </article>
         </div>
+        {home ? (
+          <article className="vg-reach">
+            <header>
+              <h3>Tellum Barber Shop</h3>
+              <p>Video organici Instagram</p>
+            </header>
+            <p className="vg-case__figure">
+              <strong>17 mln</strong>
+              <span>persone raggiunte in 30 giorni</span>
+            </p>
+            <p>
+              E 47 milioni di visualizzazioni in 90 giorni, senza pubblicità. È una prova di visibilità, non
+              di vendite: per questo all'organico affianchiamo tutto il resto della scatola.
+            </p>
+          </article>
+        ) : null}
       </div>
     </section>
   );
@@ -176,7 +211,7 @@ function clamp(value: number, min: number, max: number) {
   return Math.min(max, Math.max(min, value));
 }
 
-export function FunnelCalculator() {
+export function FunnelCalculator({ home = false }: { home?: boolean }) {
   const [budget, setBudget] = useState(1000);
   const [costoContatto, setCostoContatto] = useState(25);
   const [chiusura, setChiusura] = useState(8);
@@ -266,7 +301,7 @@ export function FunnelCalculator() {
               </div>
             </dl>
             <p className={perde ? "vg-calc__x vg-calc__x--loss" : "vg-calc__x"}>
-              <span>Ogni euro che entra diventa</span>
+              <span>{home ? "Fatturato per ogni euro di pubblicità" : "Ogni euro che entra diventa"}</span>
               <strong>{decimale.format(moltiplicatore)} €</strong>
             </p>
             <p className="vg-calc__note">
@@ -274,17 +309,27 @@ export function FunnelCalculator() {
                 ? "Con questi numeri la scatola perde: prima di aumentare il budget va sistemato il funnel."
                 : "Il nostro lavoro è migliorare questi quattro numeri, mese dopo mese."}
             </p>
+            {home ? (
+              <p className="vg-calc__warn">
+                È fatturato, non guadagno. Non comprende il costo dell'agenzia né gli altri costi della tua
+                azienda.
+              </p>
+            ) : null}
           </div>
         </div>
-        <h3 className="vg-leaks__title">Se fatto bene. Ecco dove di solito la scatola perde.</h3>
-        <ul className="vg-leaks">
-          {LEAKS.map((leak) => (
-            <li key={leak.name}>
-              <strong>{leak.name}</strong>
-              <span>{leak.text}</span>
-            </li>
-          ))}
-        </ul>
+        {home ? null : (
+          <>
+            <h3 className="vg-leaks__title">Se fatto bene. Ecco dove di solito la scatola perde.</h3>
+            <ul className="vg-leaks">
+              {LEAKS.map((leak) => (
+                <li key={leak.name}>
+                  <strong>{leak.name}</strong>
+                  <span>{leak.text}</span>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
       </div>
     </section>
   );
